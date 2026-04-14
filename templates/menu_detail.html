@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1>Деталі: {{ item.name }}</h1>
+    <p><b>Категорія:</b> {{ item.category.name }} ({{ item.category.description }})</p>
+    <p><b>Вага:</b> {{ item.weight }} г</p>
+    <p><b>Ціна:</b> {{ item.price }} грн</p>
+    
+    <h3>Історія замовлень цієї позиції:</h3>
+    {% if item.orders %}
+        <ul>
+            {% for order in item.orders %}
+                <li>Дата: {{ order.date.strftime('%Y-%m-%d %H:%M') }} | Клієнт: {{ order.client }} | Кількість: {{ order.quantity }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Замовлень ще немає.</p>
+    {% endif %}
+    
+    <a href="{{ url_for('menu_list') }}" class="btn">Назад до меню</a>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1>Статистика піцерії</h1>
+    <ul class="stats-list">
+        <li>Всього категорій <b>{{ tc }}</b></li>
+        <li>Позицій у меню <b>{{ ti }}</b></li>
+        <li>Всього замовлень <b>{{ to }}</b></li>
+        <li>Дохід (грн) <b>{{ tr }}</b></li>
+    </ul>
+{% endblock %}

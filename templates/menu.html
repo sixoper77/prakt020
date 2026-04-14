@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1>Позиції меню</h1>
+    
+    <form method="GET" action="{{ url_for('menu_list') }}" class="search-form">
+        <input type="text" name="search" value="{{ search }}" placeholder="Пошук за назвою...">
+        <button type="submit" class="btn">Шукати</button>
+        <a href="{{ url_for('menu_list') }}" class="btn btn-outline">Скинути</a>
+    </form>
+
+    <a href="{{ url_for('menu_create') }}" class="btn">Додати нову позицію</a>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Назва</th>
+            <th>Категорія</th>
+            <th>Ціна</th>
+            <th>Дії</th>
+        </tr>
+        {% for item in pagination.items %}
+        <tr>
+            <td>{{ item.id }}</td>
+            <td><a href="{{ url_for('menu_detail', id=item.id) }}">{{ item.name }}</a></td>
+            <td>{{ item.category.name }}</td>
+            <td>{{ item.price }}</td>
+            <td>
+                <div class="action-container">
+                    <a href="{{ url_for('menu_edit', id=item.id) }}" class="btn">Ред.</a>
+                    <form action="{{ url_for('menu_delete', id=item.id) }}" method="POST" style="margin:0;">
+                        <button type="submit" class="btn btn-delete" onclick="return confirm('Видалити?');">Видалити</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <div class="pagination">
+        {% if pagination.has_prev %}
+            <a href="{{ url_for('menu_list', page=pagination.prev_num, search=search) }}">Попередня</a>
+        {% endif %}
+        
+        <span>Сторінка {{ pagination.page }} з {{ pagination.pages }}</span>
+        
+        {% if pagination.has_next %}
+            <a href="{{ url_for('menu_list', page=pagination.next_num, search=search) }}">Наступна</a>
+        {% endif %}
+    </div>
+{% endblock %}
